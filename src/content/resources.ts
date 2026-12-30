@@ -11,7 +11,7 @@ export const resources: Resource[] = [
     url: 'https://ghidra-sre.org',
     kind: 'tool',
     blurb:
-      'NSA’s open-source reverse-engineering suite with disassembly, decompilation, P-code, and scripting. Ghidra 12.2 shipped in October 2026; the 12.2.1 change history is dated December 2026.',
+      'NSA’s open-source reverse-engineering suite with disassembly, decompilation, P-code, and scripting. Ghidra 12.2 is the current public release (October 2026, JDK 25). A 12.2.1 change history dated December 2026 lists follow-up fixes; install that build if it is on the official releases page.',
   },
   {
     title: 'IDA Pro',
@@ -56,7 +56,7 @@ export const resources: Resource[] = [
     title: 'Cutter',
     url: 'https://cutter.re',
     kind: 'tool',
-    blurb: 'Qt GUI for radare2/Rizin with graph views, decompiler widgets, and a debugger.',
+    blurb: 'Qt GUI for Rizin with graph views, decompiler widgets, and a debugger. Cutter 2.5.0 shipped on 30 June 2026 on Rizin 0.9.1.',
   },
   {
     title: 'Rizin',

@@ -6,7 +6,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { Badge, ProgressState } from '../types'
+import { allLabIds, allLessonSlugs, lessonSlugsByLevel } from '../content/progressMeta'
+import type { Badge, Level, ProgressState } from '../types'
 
 const STORAGE_KEY = 'reforge-progress-v1'
 
@@ -71,6 +72,25 @@ function withBadges(state: ProgressState, extra: string[]): ProgressState {
   return { ...state, badges: extra.reduce((acc, id) => unique(acc, id), state.badges) }
 }
 
+function trackBadges(completedLessons: string[], completedLabs: string[]) {
+  const extras: string[] = []
+  const levels: Level[] = ['beginner', 'intermediate', 'advanced', 'expert']
+  for (const level of levels) {
+    const group = lessonSlugsByLevel[level]
+    if (group.length && group.every((slug) => completedLessons.includes(slug))) {
+      extras.push(`${level}-track`)
+    }
+  }
+  if (completedLabs.length >= 8) extras.push('lab-rat')
+  if (
+    allLessonSlugs.every((slug) => completedLessons.includes(slug)) &&
+    allLabIds.every((id) => completedLabs.includes(id))
+  ) {
+    extras.push('completionist')
+  }
+  return extras
+}
+
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<ProgressState>(() =>
     typeof window === 'undefined' ? empty : load(),
@@ -85,13 +105,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     (slug: string, xp = 40) => {
       setState((prev) => {
         if (prev.completedLessons.includes(slug)) return prev
+        const completedLessons = [...prev.completedLessons, slug]
         const next = withBadges(
           {
             ...prev,
-            completedLessons: [...prev.completedLessons, slug],
+            completedLessons,
             xp: prev.xp + xp,
           },
-          ['first-lesson'],
+          ['first-lesson', ...trackBadges(completedLessons, prev.completedLabs)],
         )
         save(next)
         return next
@@ -121,10 +142,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const completeLab = useCallback((id: string, xp = 80) => {
     setState((prev) => {
       if (prev.completedLabs.includes(id)) return prev
-      const extras = ['lab-rat']
-      if (id.includes('hex')) extras.push('hex-adept')
-      if (id.includes('stepper') || id.includes('asm')) extras.push('stepper')
-      if (id.includes('pe') || id.includes('elf')) extras.push('format-reader')
+      const extras: string[] = []
+      if (id === 'hex') extras.push('hex-adept')
+      if (id.includes('stepper') || id === 'stack') extras.push('stepper')
+      if (id === 'pe-parser' || id === 'elf-parser') extras.push('format-reader')
       const completedLabs = [...prev.completedLabs, id]
       const next = withBadges(
         {
@@ -132,7 +153,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
           completedLabs,
           xp: prev.xp + xp,
         },
-        completedLabs.length >= 8 ? extras : extras.filter((b) => b !== 'lab-rat'),
+        [...extras, ...trackBadges(prev.completedLessons, completedLabs)],
       )
       save(next)
       return next
@@ -148,14 +169,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         return prev
       }
       accepted = true
+      const completedLabs = unique(prev.completedLabs, labId)
       const next = withBadges(
         {
           ...prev,
           flags: [...prev.flags, `${labId}:${normalized}`],
-          completedLabs: unique(prev.completedLabs, labId),
+          completedLabs,
           xp: prev.xp + (prev.completedLabs.includes(labId) ? 0 : xp),
         },
-        ['crackme'],
+        ['crackme', ...trackBadges(prev.completedLessons, completedLabs)],
       )
       save(next)
       return next

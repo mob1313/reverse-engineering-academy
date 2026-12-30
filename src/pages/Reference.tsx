@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { cheatSheets } from '../content/cheatsheets'
 import { glossary } from '../content/glossary'
@@ -10,6 +10,10 @@ import { labs } from '../content/labs'
 export function GlossaryPage() {
   const [params] = useSearchParams()
   const [query, setQuery] = useState(params.get('q') ?? '')
+  useEffect(() => {
+    const next = params.get('q')
+    if (next) setQuery(next)
+  }, [params])
   const filtered = glossary.filter((entry) => `${entry.term} ${entry.definition}`.toLowerCase().includes(query.toLowerCase()))
   return (
     <div>

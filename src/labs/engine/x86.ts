@@ -93,7 +93,7 @@ function parseOperand(text: string): Operand {
   if (reg) return { kind: 'reg', name: reg }
   const imm = parseImm(raw)
   if (imm !== null) return { kind: 'imm', value: imm }
-  return { kind: 'imm', value: 0n, } as Operand & { label?: string }
+  throw new Error(`Unknown operand: ${raw}`)
 }
 
 export function assembleX86(source: string): X86Program {
@@ -128,6 +128,17 @@ export function assembleX86(source: string): X86Program {
       }
     })
     instructions.push({ op, args, raw: body })
+  }
+  const known = new Set([
+    'nop', 'mov', 'lea', 'push', 'pop', 'add', 'sub', 'xor', 'and', 'or', 'cmp', 'test',
+    'inc', 'dec', 'imul', 'shl', 'shr', 'jmp', 'je', 'jne', 'jz', 'jnz', 'jg', 'jl',
+    'jge', 'jle', 'ja', 'jb', 'call', 'ret',
+  ])
+  for (const inst of instructions) {
+    if (!known.has(inst.op)) throw new Error(`Unsupported instruction: ${inst.op}`)
+    if (inst.labelTarget && labels[inst.labelTarget] === undefined) {
+      throw new Error(`Unknown label: ${inst.labelTarget}`)
+    }
   }
   return { source, instructions, labels }
 }
@@ -363,6 +374,12 @@ export function stepX86(state: X86State, program: X86Program): X86State {
       case 'jle':
         next.rip = next.flags.zf || next.flags.sf !== next.flags.of ? resolveTarget(program, inst) : next.rip + 1
         break
+      case 'ja':
+        next.rip = !next.flags.cf && !next.flags.zf ? resolveTarget(program, inst) : next.rip + 1
+        break
+      case 'jb':
+        next.rip = next.flags.cf ? resolveTarget(program, inst) : next.rip + 1
+        break
       case 'call': {
         const rsp = readReg(next, 'rsp') - 8n
         writeReg(next, 'rsp', rsp)
@@ -412,5 +429,21 @@ loop:
     dec rcx
     cmp rcx, 0
     jne loop
+    ret
+`
+
+export const SAMPLE_STACK = `; Call add_one(7) and watch the frame
+    mov rdi, 7
+    call add_one
+    ret
+add_one:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+    mov [rbp-8], rdi
+    mov rax, [rbp-8]
+    add rax, 1
+    mov rsp, rbp
+    pop rbp
     ret
 `

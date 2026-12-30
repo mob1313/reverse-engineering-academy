@@ -73,7 +73,7 @@ ret                          # jalr x0, 0(ra)`,
       },
       {
         type: 'p',
-        text: 'auipc writes PC + (imm20 << 12) into a register. Compilers pair it with addi, jalr, or load/store to form PC-relative addresses. When you see auipc followed within a few instructions by addi or ld using the same destination, treat the pair as one address materialization. Ghidra 12.2.1 and IDA 9.5 both recover these pairs; if they do not, the binary may have been assembled with unusual relaxation or you loaded it at the wrong base.',
+        text: 'auipc writes PC + (imm20 << 12) into a register. Compilers pair it with addi, jalr, or load/store to form PC-relative addresses. When you see auipc followed within a few instructions by addi or ld using the same destination, treat the pair as one address materialization. Ghidra 12.2 and IDA 9.5 both recover these pairs; if they do not, the binary may have been assembled with unusual relaxation or you loaded it at the wrong base.',
       },
       {
         type: 'h',
@@ -122,7 +122,7 @@ c.jr    ra`,
       },
       {
         type: 'p',
-        text: 'RISC-V ELF uses e_machine = 243 (EM_RISCV). EI_CLASS distinguishes 32 from 64. The teaching ELF parser in this academy already labels machine 243 as RISC-V; use that lab to confirm class, endianness, and entry before you open the file in a decompiler. Load with the matching language: RISCV:LE:32:default or RISCV:LE:64:default in Ghidra 12.2.1. IDA 9.5 and Binary Ninja 6.0 both ship RISC-V lifters; still verify the first function prologue against the raw bytes.',
+        text: 'RISC-V ELF uses e_machine = 243 (EM_RISCV). EI_CLASS distinguishes 32 from 64. The teaching ELF parser in this academy already labels machine 243 as RISC-V; use that lab to confirm class, endianness, and entry before you open the file in a decompiler. Load with the matching language: RISCV:LE:32:default or RISCV:LE:64:default in Ghidra 12.2. IDA 9.5 and Binary Ninja 6.0 both ship RISC-V lifters; still verify the first function prologue against the raw bytes.',
       },
       {
         type: 'code',
@@ -1403,7 +1403,7 @@ readelf -h app_src/lib/arm64-v8a/libnative.so`,
       },
       {
         type: 'p',
-        text: 'When Java calls System.loadLibrary("native"), look in lib/arm64-v8a. JNI methods are either exported as Java_com_example_Class_method or registered dynamically with RegisterNatives. IDA 9.5 can decompile Dalvik directly, which helps when you want one tool for DEX and ARM64. Ghidra 12.2.1 and Binary Ninja 6.0 remain solid for the .so files. Frida can hook both Java and native layers in one session.',
+        text: 'When Java calls System.loadLibrary("native"), look in lib/arm64-v8a. JNI methods are either exported as Java_com_example_Class_method or registered dynamically with RegisterNatives. IDA 9.5 can decompile Dalvik directly, which helps when you want one tool for DEX and ARM64. Ghidra 12.2 and Binary Ninja 6.0 remain solid for the .so files. Frida can hook both Java and native layers in one session.',
       },
       {
         type: 'h',
@@ -1588,7 +1588,7 @@ __objc_methtype      type encodings such as v16@0:8`,
       },
       {
         type: 'p',
-        text: 'Type encodings are compact signatures. v16@0:8 means a void method whose arguments occupy 16 bytes, with self at offset 0 and the selector at offset 8. class-dump and similar tools walk classlist, read class_ro_t, and print an Objective-C header. They do not recover method bodies. Use the dumped headers as a map, then decompile the IMPs in Ghidra 12.2.1, IDA 9.5, or Binary Ninja 6.0.',
+        text: 'Type encodings are compact signatures. v16@0:8 means a void method whose arguments occupy 16 bytes, with self at offset 0 and the selector at offset 8. class-dump and similar tools walk classlist, read class_ro_t, and print an Objective-C header. They do not recover method bodies. Use the dumped headers as a map, then decompile the IMPs in Ghidra 12.2, IDA 9.5, or Binary Ninja 6.0.',
       },
       {
         type: 'h',
@@ -1753,7 +1753,7 @@ then nfunc, nfiles, and offsets to funcnametab, cutab, filetab, pctab, pclntab, 
       },
       {
         type: 'p',
-        text: 'funcnametab is a blob of NUL-terminated names. functab maps entry offsets to _func records, and each _func points at a name offset. Tools such as GoReSym, redress, and the Go parsers in IDA 9.5 and Ghidra 12.2.1 walk this table. If the magic is not one of the known values, stop: obfuscators such as garble can rewrite the magic and patch the runtime check to match. A wrong magic with a sane rest-of-header is a lead, not a reason to parse with the 1.20 layout blindly.',
+        text: 'funcnametab is a blob of NUL-terminated names. functab maps entry offsets to _func records, and each _func points at a name offset. Tools such as GoReSym, redress, and the Go parsers in IDA 9.5 and Ghidra 12.2 walk this table. If the magic is not one of the known values, stop: obfuscators such as garble can rewrite the magic and patch the runtime check to match. A wrong magic with a sane rest-of-header is a lead, not a reason to parse with the 1.20 layout blindly.',
       },
       {
         type: 'code',
@@ -1843,8 +1843,8 @@ PY`,
       {
         type: 'callout',
         kind: 'note',
-        title: 'IDA 9.5 and Ghidra 12.2.1',
-        text: 'IDA 9.5 improved Go loading for damaged metadata and extended the Rust ABI across more architectures. Ghidra 12.2.1 includes built-in Rust demangling. Still verify recovered names against pclntab bytes or panic strings. A pretty name from a plugin is a hypothesis until an xref supports it.',
+        title: 'IDA 9.5 and Ghidra 12.2',
+        text: 'IDA 9.5 improved Go loading for damaged metadata and extended the Rust ABI across more architectures. Ghidra 12.2 includes built-in Rust demangling. Still verify recovered names against pclntab bytes or panic strings. A pretty name from a plugin is a hypothesis until an xref supports it.',
       },
       {
         type: 'p',

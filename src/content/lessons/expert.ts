@@ -631,7 +631,7 @@ memcpy(dst, src, len);`,
     track: 'Automation',
     minutes: 45,
     summary:
-      'Write scripts that load binaries, apply analysis, extract functions and strings, and run headless. Use Ghidra 12.2.1, IDA 9.5 with idalib, and Binary Ninja 6.0 APIs without clicking through every sample.',
+      'Write scripts that load binaries, apply analysis, extract functions and strings, and run headless. Use Ghidra 12.2, IDA 9.5 with idalib, and Binary Ninja 6.0 APIs without clicking through every sample.',
     objectives: [
       'Run Ghidra analyzeHeadless on a directory of lab binaries and export a summary',
       'Write a small IDAPython or idalib script that lists functions and xrefs',
@@ -642,7 +642,7 @@ memcpy(dst, src, len);`,
     blocks: [
       {
         type: 'p',
-        text: 'Manual reverse engineering does not scale to a corpus. Automation loads each file, runs analysis, extracts the facts you always need, and writes a report. The three major platforms all support this: Ghidra 12.2.1 with analyzeHeadless and PyGhidra, IDA 9.5 with IDAPython and idalib, and Binary Ninja 6.0 with its Python API and headless mode on commercial licenses. Scripts should be boring, logged, and repeatable.',
+        text: 'Manual reverse engineering does not scale to a corpus. Automation loads each file, runs analysis, extracts the facts you always need, and writes a report. The three major platforms all support this: Ghidra 12.2 with analyzeHeadless and PyGhidra, IDA 9.5 with IDAPython and idalib, and Binary Ninja 6.0 with its Python API and headless mode on commercial licenses. Scripts should be boring, logged, and repeatable.',
       },
       {
         type: 'h',
@@ -651,7 +651,7 @@ memcpy(dst, src, len);`,
       {
         type: 'code',
         lang: 'bash',
-        caption: 'Analyze a directory with Ghidra 12.2.1',
+        caption: 'Analyze a directory with Ghidra 12.2',
         code: `analyzeHeadless /tmp/ghidra_proj LabProj \\
     -import ./samples \\
     -recursive \\
@@ -749,7 +749,7 @@ for func in bv.functions:
         type: 'ul',
         items: [
           'Run analysis in a lab VM. Untrusted binaries can exploit parser bugs in the tools themselves.',
-          'Pin tool versions: Ghidra 12.2.1, IDA 9.5, Binary Ninja 6.0.',
+          'Pin tool versions: Ghidra 12.2, IDA 9.5, Binary Ninja 6.0.',
           'Write JSON or CSV, not screenshots, so later scripts can diff results.',
           'Timeout each sample. A pathological binary can hang analysis.',
           'Keep a log of tool version, script hash, and sample hash for every report.',
@@ -776,7 +776,7 @@ def kind(path: Path) -> str:
         type: 'callout',
         kind: 'warn',
         title: 'Tool parsers are attack surface',
-        text: 'Ghidra, IDA, and Binary Ninja parse hostile files. Keep them updated, run them in isolation, and treat a crash in the tool as a possible tool bug, not only as a sample feature. Ghidra 12.2.1 includes security fixes; stay current.',
+        text: 'Ghidra, IDA, and Binary Ninja parse hostile files. Keep them updated, run them in isolation, and treat a crash in the tool as a possible tool bug, not only as a sample feature. Stay on the current Ghidra 12.2 line, and move to 12.2.1 if that patched build is published.',
       },
       {
         type: 'p',
@@ -892,7 +892,7 @@ def kind(path: Path) -> str:
         rows: [
           ['IDA 9.5', 'Official Hex-Rays IDA MCP, released 25 September 2026, MIT license', 'Requires IDA 9.4+ with idalib and Python 3.11+. Exposes database ops, IDAPython, and API doc search. Install via uvx ida-hcli mcp install.'],
           ['Binary Ninja 6.0', 'Native MCP in all editions, shipped with Krypton on 3 September 2026', 'GUI server defaults to http://127.0.0.1:24642/mcp and can require a bearer token. Headless binaryninja_mcp is for Commercial/Ultimate on macOS and Linux.'],
-          ['Ghidra 12.2.1', 'No official MCP in the Ghidra release notes', 'Community GhidraMCP (LaurieWired) is the common choice; version 2.0 added headless PyGhidra mode. Other community servers exist; pin the one you audit.'],
+          ['Ghidra 12.2', 'No official MCP in the Ghidra release notes', 'Community GhidraMCP (LaurieWired) is the common choice; version 2.0 added headless PyGhidra mode. Other community servers exist; pin the one you audit.'],
         ],
       },
       {

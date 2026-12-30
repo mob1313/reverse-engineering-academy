@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { runX86 } from './x86.ts'
+import { SAMPLE_STACK, runX86 } from './x86.ts'
 import { runArm } from './arm.ts'
 import { buildSampleElf, buildSamplePe, parseElf, parsePe } from './formats.ts'
 import { checkCrackme } from './crackmes.ts'
@@ -45,4 +45,16 @@ test('parses sample PE and ELF', () => {
 test('crackme flags', () => {
   assert.equal(checkCrackme('crackme-maze', 'RE7!').ok, true)
   assert.equal(checkCrackme('crackme-xor', 'wrong').ok, false)
+  assert.equal(checkCrackme('crackme-xor', 'refon31refo').ok, true)
+})
+
+test('stack frame sample returns 8', () => {
+  const { state } = runX86(SAMPLE_STACK)
+  assert.equal(state.error, undefined)
+  assert.equal(state.regs.rax, 8n)
+  assert.equal(state.halted, true)
+})
+
+test('unknown x86 operand is rejected', () => {
+  assert.throws(() => runX86('mov rax, nope'), /Unknown operand/)
 })

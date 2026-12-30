@@ -423,7 +423,7 @@ sha256sum "$HOME/reforge-lab/samples/challenge.bin"
       },
       {
         type: 'p',
-        text: 'The rest of this track teaches bits, memory, CPUs, and tools. Those skills are neutral. The decision to apply them is not. Carry this lesson into every lab: authorized target, isolated environment, honest notes, and disclosure that protects users when real bugs appear.',
+        text: 'The rest of this track teaches bits, memory, CPUs, and tools. Those skills are neutral. The decision to apply them is not. Carry this lesson into every lab: authorized target, isolated environment, honest notes, and disclosure that protects users when real bugs appear. The hex and strings labs use a self-authored teaching PE, which is the right first sample: you own the bytes, you can hash them, and nothing in the file needs to run.',
       },
     ],
     quiz: [
@@ -493,7 +493,7 @@ sha256sum "$HOME/reforge-lab/samples/challenge.bin"
           'Isolation, snapshots, hashing, and keeping host credentials out of the guest are practical ethics controls. They limit harm if a sample is hostile or if you make a mistake.',
       },
     ],
-    labIds: [],
+    labIds: ['hex', 'strings'],
   },
   {
     slug: 'number-systems',

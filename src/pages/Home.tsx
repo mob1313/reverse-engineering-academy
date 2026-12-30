@@ -1,13 +1,18 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, FlaskConical, Shield, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { lessons, levels } from '../content'
+import { lessons, levels, lessonsByLevel } from '../content'
 import { labs } from '../content/labs'
+import { Highlight } from '../lib/highlight'
 import { useProgress } from '../lib/progress'
 
+const featuredLabs = ['x86-stepper', 'pe-parser', 'crackme-xor', 'yara']
+
 export function HomePage() {
-  const { state } = useProgress()
+  const { state, hasLesson, hasLab } = useProgress()
   const next = lessons.find((lesson) => !state.completedLessons.includes(lesson.slug)) ?? lessons[0]
+  const nextLab = labs.find((lab) => !state.completedLabs.includes(lab.id)) ?? labs[0]
+  const lessonPct = Math.round((state.completedLessons.length / lessons.length) * 100)
   return (
     <div>
       <section className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
@@ -45,7 +50,9 @@ export function HomePage() {
             <span>live listing</span>
             <span className="text-[#3ee0b0]">x86-64</span>
           </div>
-          <pre className="mono text-sm leading-7 text-[#d5deea]">{`check:
+          <Highlight
+            lang="asm"
+            code={`check:
   mov   eax, edi
   xor   eax, 0x37
   cmp   eax, 0x51
@@ -54,8 +61,34 @@ export function HomePage() {
   ret
 fail:
   xor   eax, eax
-  ret`}</pre>
+  ret`}
+          />
         </motion.div>
+      </section>
+
+      <section className="mt-10 glass rounded-3xl p-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs uppercase tracking-[0.16em] text-[#7aa2ff]">Your path</p>
+            <h2 className="mt-1 text-2xl font-semibold">{state.completedLessons.length ? 'Pick up where you left off' : 'Start with the first listing'}</h2>
+          </div>
+          <p className="text-sm text-[#9aa8bb]">{state.completedLessons.length}/{lessons.length} lessons · {state.xp} XP</p>
+        </div>
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/8">
+          <div className="h-full rounded-full bg-[#3ee0b0]" style={{ width: `${lessonPct}%` }} />
+        </div>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          <Link to={`/learn/${next.slug}`} className="rounded-2xl border border-white/8 p-4 hover:bg-white/5">
+            <p className="text-xs uppercase tracking-[0.14em] text-[#3ee0b0]">Next lesson</p>
+            <p className="mt-2 font-medium">{next.title}</p>
+            <p className="mt-1 text-sm text-[#9aa8bb]">{next.summary}</p>
+          </Link>
+          <Link to={`/labs/${nextLab.id}`} className="rounded-2xl border border-white/8 p-4 hover:bg-white/5">
+            <p className="text-xs uppercase tracking-[0.14em] text-[#7aa2ff]">Next lab</p>
+            <p className="mt-2 font-medium">{nextLab.title}</p>
+            <p className="mt-1 text-sm text-[#9aa8bb]">{nextLab.summary}</p>
+          </Link>
+        </div>
       </section>
 
       <section className="mt-16 grid gap-4 md:grid-cols-3">
@@ -73,15 +106,47 @@ fail:
       </section>
 
       <section className="mt-16">
+        <div className="flex items-end justify-between gap-3">
+          <h2 className="text-2xl font-semibold">Labs worth opening first</h2>
+          <Link to="/labs" className="text-sm text-[#3ee0b0]">All labs</Link>
+        </div>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {featuredLabs.map((id) => {
+            const lab = labs.find((item) => item.id === id)!
+            return (
+              <Link key={lab.id} to={`/labs/${lab.id}`} className="glass rounded-2xl p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs uppercase tracking-[0.16em] text-[#7aa2ff]">{lab.level}</span>
+                  {hasLab(lab.id) && <span className="text-xs text-[#3ee0b0]">Completed</span>}
+                </div>
+                <h3 className="mt-2 text-xl font-semibold">{lab.title}</h3>
+                <p className="mt-2 text-sm text-[#9aa8bb]">{lab.summary}</p>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="mt-16">
         <h2 className="text-2xl font-semibold">Four levels, one path</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {levels.map((level) => (
-            <Link key={level.id} to={`/roadmap#${level.id}`} className="glass rounded-2xl p-5">
-              <p className="text-xs uppercase tracking-[0.16em] text-[#7aa2ff]">{level.id}</p>
-              <h3 className="mt-2 text-xl font-semibold">{level.title}</h3>
-              <p className="mt-2 text-sm text-[#9aa8bb]">{level.blurb}</p>
-            </Link>
-          ))}
+          {levels.map((level) => {
+            const group = lessonsByLevel(level.id)
+            const done = group.filter((lesson) => hasLesson(lesson.slug)).length
+            return (
+              <Link key={level.id} to={`/roadmap#${level.id}`} className="glass rounded-2xl p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs uppercase tracking-[0.16em] text-[#7aa2ff]">{level.id}</p>
+                  <p className="text-xs text-[#9aa8bb]">{done}/{group.length}</p>
+                </div>
+                <h3 className="mt-2 text-xl font-semibold">{level.title}</h3>
+                <p className="mt-2 text-sm text-[#9aa8bb]">{level.blurb}</p>
+                <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/8">
+                  <div className="h-full rounded-full bg-[#7aa2ff]" style={{ width: `${Math.round((done / group.length) * 100)}%` }} />
+                </div>
+              </Link>
+            )
+          })}
         </div>
       </section>
     </div>

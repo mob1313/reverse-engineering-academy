@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/pages-fallback.mjs",
+    "build:pages": "GITHUB_PAGES=1 npm run build",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test src/labs/engine/*.test.ts"

@@ -15,7 +15,7 @@ export function LessonPage() {
   const { prev, next } = neighbors(lesson.slug)
   return (
     <article className="mx-auto max-w-3xl">
-      <p className="text-xs uppercase tracking-[0.16em] text-[#3ee0b0]">{lesson.level} · {lesson.track}</p>
+      <p className="text-xs uppercase tracking-[0.16em] text-[#3ee0b0]">{lesson.level} · {lesson.track} · {lesson.minutes} min</p>
       <h1 className="mt-2 text-4xl font-semibold">{lesson.title}</h1>
       <p className="mt-3 text-lg text-[#9aa8bb]">{lesson.summary}</p>
       <ul className="mt-5 grid gap-2 text-sm text-[#d5deea]">

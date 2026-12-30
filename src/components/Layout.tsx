@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   BookOpen,
   Compass,
@@ -10,15 +10,17 @@ import {
   Trophy,
   X,
 } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { lessons } from '../content'
 import { labs } from '../content/labs'
 import { levelFromXp, useProgress } from '../lib/progress'
-import { SearchDialog } from './SearchDialog'
+
+const LESSON_COUNT = 45
+
+const SearchDialog = lazy(() => import('./SearchDialog').then((m) => ({ default: m.SearchDialog })))
 
 const nav = [
-  { to: '/', label: 'Home', icon: Compass },
+  { to: '/', label: 'Home', icon: Compass, end: true },
   { to: '/roadmap', label: 'Roadmap', icon: GraduationCap },
   { to: '/labs', label: 'Labs', icon: FlaskConical },
   { to: '/cheatsheets', label: 'Cheats', icon: BookOpen },
@@ -32,15 +34,21 @@ export function Layout() {
   const { state, visit } = useProgress()
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState(false)
+  const reduceMotion = useReducedMotion()
   const level = levelFromXp(state.xp)
   const done = state.completedLessons.length
-  const total = lessons.length || 1
+  const total = LESSON_COUNT
 
   useEffect(() => {
     visit(location.pathname)
     setOpen(false)
-    window.scrollTo(0, 0)
-  }, [location.pathname, visit])
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1))
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [location.pathname, location.hash, visit])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -57,6 +65,7 @@ export function Layout() {
 
   return (
     <div className="min-h-screen">
+      <a href="#main" className="skip-link">Skip to content</a>
       <header className="sticky top-0 z-40 border-b border-white/5 bg-[#07090d]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
           <Link to="/" className="flex items-center gap-3">
@@ -68,11 +77,12 @@ export function Layout() {
               <span className="block text-[11px] uppercase tracking-[0.18em] text-[#9aa8bb]">Academy</span>
             </span>
           </Link>
-          <nav className="ml-4 hidden items-center gap-1 lg:flex">
+          <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Primary">
             {nav.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.end}
                 className={({ isActive }) =>
                   `rounded-full px-3 py-1.5 text-sm ${isActive ? 'bg-white/8 text-white' : 'text-[#9aa8bb] hover:text-white'}`
                 }
@@ -93,33 +103,40 @@ export function Layout() {
             <Link to="/progress" className="hidden rounded-full border border-white/10 px-3 py-1.5 text-xs text-[#9aa8bb] md:block">
               L{level} · {state.xp} XP · {pct}%
             </Link>
-            <button type="button" className="lg:hidden" onClick={() => setOpen((v) => !v)} aria-label="Open menu">
+            <button
+              type="button"
+              className="lg:hidden"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+            >
               {open ? <X /> : <Menu />}
             </button>
           </div>
         </div>
         {open && (
           <div className="border-t border-white/5 px-4 py-3 lg:hidden">
-            <div className="grid gap-2">
+            <nav className="grid gap-2" aria-label="Mobile">
               {nav.map((item) => (
-                <NavLink key={item.to} to={item.to} className="rounded-xl px-3 py-2 text-sm text-[#d5deea] hover:bg-white/5">
+                <NavLink key={item.to} to={item.to} end={item.end} className="rounded-xl px-3 py-2 text-sm text-[#d5deea] hover:bg-white/5">
                   {item.label}
                 </NavLink>
               ))}
               <button type="button" onClick={() => setSearch(true)} className="rounded-xl px-3 py-2 text-left text-sm">
                 Search
               </button>
-            </div>
+            </nav>
           </div>
         )}
       </header>
       <AnimatePresence mode="wait">
         <motion.main
+          id="main"
           key={location.pathname}
-          initial={{ opacity: 0, y: 10 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.22 }}
+          exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: reduceMotion ? 0 : 0.18 }}
           className="mx-auto max-w-7xl px-4 py-8"
         >
           <Outlet />
@@ -127,11 +144,15 @@ export function Layout() {
       </AnimatePresence>
       <footer className="border-t border-white/5 px-4 py-8 text-sm text-[#9aa8bb]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p>REFORGE Academy · educational reverse engineering · {lessons.length} lessons · {labs.length} labs</p>
+          <p>REFORGE Academy · educational reverse engineering · {LESSON_COUNT} lessons · {labs.length} labs</p>
           <p>Practice only on software you own or are authorized to analyze.</p>
         </div>
       </footer>
-      <SearchDialog open={search} onClose={() => setSearch(false)} />
+      {search && (
+        <Suspense fallback={null}>
+          <SearchDialog open={search} onClose={() => setSearch(false)} />
+        </Suspense>
+      )}
     </div>
   )
 }

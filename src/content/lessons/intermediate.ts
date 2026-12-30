@@ -548,7 +548,7 @@ bl   puts`,
         type: 'callout',
         kind: 'tip',
         title: 'Step the ARM lab with the ABI in mind',
-        text: 'In the arm-stepper lab, treat x0 as both the first argument and the return value, watch x30 across bl/ret, and confirm that every stp has a matching ldp. Binary Ninja 6.0 Free includes AArch64, and Ghidra 12.2.1 plus IDA Home 9.5 both decompile ARM64, so the same listing skills transfer to those tools.',
+        text: 'In the arm-stepper lab, treat x0 as both the first argument and the return value, watch x30 across bl/ret, and confirm that every stp has a matching ldp. Binary Ninja 6.0 Free includes AArch64, and Ghidra 12.2 plus IDA Home 9.5 both decompile ARM64, so the same listing skills transfer to those tools.',
       },
     ],
     quiz: [
@@ -1130,7 +1130,7 @@ __LINKEDIT             dyld info, symbols, signature`,
         type: 'callout',
         kind: 'tip',
         title: 'Tools that speak Mach-O',
-        text: 'On a Mac, otool -hv, otool -l, and dyld_info print headers, load commands, and fixups. Ghidra 12.2.1, IDA 9.5, and Binary Ninja 6.0 all load Mach-O and fat files. On Linux you can still parse the bytes: start with magic and endianness, then walk load commands the same way you walk PE data directories.',
+        text: 'On a Mac, otool -hv, otool -l, and dyld_info print headers, load commands, and fixups. Ghidra 12.2, IDA 9.5, and Binary Ninja 6.0 all load Mach-O and fat files. On Linux you can still parse the bytes: start with magic and endianness, then walk load commands the same way you walk PE data directories.',
       },
       {
         type: 'ol',
@@ -1217,7 +1217,7 @@ __LINKEDIT             dyld info, symbols, signature`,
     blocks: [
       {
         type: 'p',
-        text: 'Static analysis means studying a binary without running it. It is the default first pass: it is safe, repeatable, and it works on firmware and crash dumps that you cannot easily execute. The workflow below is the same whether you use Ghidra 12.2.1, IDA 9.5, Binary Ninja 6.0, or radare2 6.2.6. Tools differ in shortcuts; the questions you ask do not.',
+        text: 'Static analysis means studying a binary without running it. It is the default first pass: it is safe, repeatable, and it works on firmware and crash dumps that you cannot easily execute. The workflow below is the same whether you use Ghidra 12.2, IDA 9.5, Binary Ninja 6.0, or radare2 6.2.6. Tools differ in shortcuts; the questions you ask do not.',
       },
       {
         type: 'callout',
@@ -1618,12 +1618,12 @@ continue`,
   },
   {
     slug: 'ghidra',
-    title: 'Ghidra 12.2.1: Projects, Analysis, and the Decompiler',
+    title: 'Ghidra 12.2: Projects, Analysis, and the Decompiler',
     level: 'intermediate',
     track: 'Tools',
     minutes: 40,
     summary:
-      'Use Ghidra 12.2.1 as a daily static workbench: projects and programs, auto-analysis, the listing and decompiler, bookmarks and comments, a first script, plus the 12.2 debugger Variables Viewer and Emulate Function.',
+      'Use Ghidra 12.2 as a daily static workbench: projects and programs, auto-analysis, the listing and decompiler, bookmarks and comments, a first script, plus the 12.2 debugger Variables Viewer and Emulate Function.',
     objectives: [
       'Create a project, import a binary, and run auto-analysis with a deliberate language choice.',
       'Navigate the listing and decompiler together and apply names, types, and comments.',
@@ -1634,7 +1634,7 @@ continue`,
     blocks: [
       {
         type: 'p',
-        text: 'Ghidra is the NSA’s open-source reverse-engineering suite. Version 12.2 shipped in October 2026 and 12.2.1 followed in December 2026. Ghidra 12.2 requires JDK 25 or later; the 12.2.1 Docker image also moved to JDK 25. This lesson uses the CodeBrowser for static work and points at two debugger features that landed in 12.2: the Variables Viewer and the Emulate Function action.',
+        text: 'Ghidra is the NSA’s open-source reverse-engineering suite. Version 12.2 shipped on 22 October 2026 and is the current public release on the official GitHub releases page. It requires JDK 25 or later. A 12.2.1 change history dated December 2026 lists follow-up analysis and security fixes; if that build appears on the official releases page, install it. This lesson uses the CodeBrowser for static work and points at two debugger features that landed in 12.2: the Variables Viewer and the Emulate Function action.',
       },
       {
         type: 'callout',
@@ -1737,7 +1737,7 @@ for func in fm.getFunctions(True):
       {
         type: 'ol',
         items: [
-          'Install JDK 25+ and Ghidra 12.2.1 from the official release.',
+          'Install JDK 25+ and Ghidra 12.2 from the official release, or 12.2.1 if that build is published.',
           'Create a project and import the sample; confirm language and image base.',
           'Run auto-analysis and check the Memory Map.',
           'Find strings of interest and follow xrefs into functions.',
@@ -1749,10 +1749,10 @@ for func in fm.getFunctions(True):
     quiz: [
       {
         id: 'ghidra-q1',
-        prompt: 'Which JDK does Ghidra 12.2 and 12.2.1 require?',
+        prompt: 'Which JDK does Ghidra 12.2 require?',
         choices: ['JDK 8', 'JDK 11', 'JDK 17', 'JDK 25 or later'],
         answer: 3,
-        explain: 'Ghidra 12.2 raised the requirement to JDK 25 or later. The 12.2.1 Docker image also uses JDK 25.',
+        explain: 'Ghidra 12.2 raised the requirement to JDK 25 or later. Stay on a patched JDK 25 build.',
       },
       {
         id: 'ghidra-q2',
@@ -1898,7 +1898,7 @@ q`,
           ['Binary Ninja', '6.0 Krypton R2', 'GUI + Python API', 'IL views, modern API, Free AArch64 and MCP'],
           ['radare2', '6.2.6', 'CLI + r2pipe', 'Fast triage, scripting, remote shells'],
           ['Cutter', '2.5.0 (Rizin 0.9.1)', 'Qt GUI', 'Graphical r2-family workflow and debugging'],
-          ['Ghidra', '12.2.1', 'GUI + Java/Python', 'Free full suite, decompiler, debugger, collaboration'],
+          ['Ghidra', '12.2', 'GUI + Java/Python', 'Free full suite, decompiler, debugger, collaboration'],
         ],
       },
       { type: 'h', text: 'A workflow that transfers' },
@@ -1923,7 +1923,7 @@ q`,
         type: 'callout',
         kind: 'note',
         title: 'Pick one home tool',
-        text: 'For this academy, Ghidra 12.2.1 is the default free suite. If you already have IDA Home or Binary Ninja, use it and keep Ghidra as the second opinion. Learn radare2 well enough to triage a file over SSH. The strings, hex, and decompile labs are tool-agnostic on purpose.',
+        text: 'For this academy, Ghidra 12.2 is the default free suite. If you already have IDA Home or Binary Ninja, use it and keep Ghidra as the second opinion. Learn radare2 well enough to triage a file over SSH. The strings, hex, and decompile labs are tool-agnostic on purpose.',
       },
       {
         type: 'code',
@@ -2032,7 +2032,7 @@ Cutter:        Strings widget → select → XRefs`,
       },
       {
         type: 'p',
-        text: 'Ghidra 12.2.1 also ships a debugger that can talk to GDB, LLDB, WinDbg, and other connectors, and it now includes the Variables Viewer. IDA Home and IDA Pro include local debugging. Use the debugger that matches the binary’s OS first; a second debugger is for when the first cannot load symbols or cannot attach.',
+        text: 'Ghidra 12.2 also ships a debugger that can talk to GDB, LLDB, WinDbg, and other connectors, and it now includes the Variables Viewer. IDA Home and IDA Pro include local debugging. Use the debugger that matches the binary’s OS first; a second debugger is for when the first cannot load symbols or cannot attach.',
       },
       { type: 'h', text: 'GDB, pwndbg, and GEF' },
       {

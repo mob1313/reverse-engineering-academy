@@ -17,7 +17,7 @@ export const CRACKMES: Crackme[] = [
     id: 'crackme-xor',
     title: 'Gatekeeper XOR',
     prompt:
-      'This teaching crackme stores an encoded password. Recover the password from the listing, then submit the flag printed on success: REFORGE{...}.',
+      'This teaching crackme stores an encoded password. Recover the password from the listing. Submit either the password or the flag printed on success: REFORGE{xor_is_reversible}.',
     disassembly: `; gatekeeper: compare input with XOR-decoded secret
 ; secret bytes at 0x402000, key = 0x37
 mov rsi, input

@@ -58,13 +58,14 @@ export function Quiz({ slug, questions }: { slug: string; questions: QuizQuestio
       </div>
       <button
         type="button"
-        className="mt-5 rounded-full bg-[#3ee0b0] px-4 py-2 text-sm font-semibold text-[#062016]"
+        className="mt-5 rounded-full bg-[#3ee0b0] px-4 py-2 text-sm font-semibold text-[#062016] disabled:opacity-40"
+        disabled={Object.keys(answers).length < questions.length}
         onClick={() => {
           setSubmitted(true)
           recordQuiz(slug, score, questions.length)
         }}
       >
-        {submitted ? `Score ${score}/${questions.length}` : 'Submit quiz'}
+        {submitted ? `Score ${score}/${questions.length}` : Object.keys(answers).length < questions.length ? 'Answer every question' : 'Submit quiz'}
       </button>
     </section>
   )
