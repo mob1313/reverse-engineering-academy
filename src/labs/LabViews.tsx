@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Highlight } from '../lib/highlight'
 import { useProgress } from '../lib/progress'
 import { SAMPLE_ARM, assembleArm, createArmState, stepArm, type ArmState } from './engine/arm'
+import { IoctlDispatchLab, UartBootLab, WasmReaderLab } from './ExtraLabViews'
 import { CRACKMES, checkCrackme } from './engine/crackmes'
 import {
   buildSampleElf,
@@ -772,6 +773,9 @@ export function LabRouter({ id }: { id: string }) {
     case 'obfuscation': return <ObfuscationLab />
     case 'yara': return <YaraLab />
     case 'smali': return <SmaliLab />
+    case 'wasm-reader': return <WasmReaderLab />
+    case 'ioctl-dispatch': return <IoctlDispatchLab />
+    case 'uart-boot': return <UartBootLab />
     default: return <p>Unknown lab.</p>
   }
 }

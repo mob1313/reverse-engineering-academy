@@ -3,20 +3,25 @@ import { beginnerLessons } from './lessons/beginner'
 import { intermediateLessons } from './lessons/intermediate'
 import { advancedLessons } from './lessons/advanced'
 import { expertLessons } from './lessons/expert'
+import { advancedExpansionLessons, expertExpansionLessons } from './lessons/expertExpansion'
 import { labs } from './labs'
+import { capstones } from './capstones'
+import { practicePlan } from './practicePlan'
 
 export const lessons: Lesson[] = [
   ...beginnerLessons,
   ...intermediateLessons,
   ...advancedLessons,
+  ...advancedExpansionLessons,
   ...expertLessons,
+  ...expertExpansionLessons,
 ]
 
 export const levels: { id: Level; title: string; blurb: string }[] = [
   { id: 'beginner', title: 'Beginner', blurb: 'Foundations: bits, memory, CPUs, and your first listing.' },
   { id: 'intermediate', title: 'Intermediate', blurb: 'Assembly, formats, tools, and a repeatable analysis loop.' },
-  { id: 'advanced', title: 'Advanced', blurb: 'Protections, platforms, firmware, and defensive research.' },
-  { id: 'expert', title: 'Expert', blurb: 'Automation, symbolic reasoning, fuzzing, and original tooling.' },
+  { id: 'advanced', title: 'Advanced', blurb: 'Protections, platforms, mitigations, Wasm, firmware emulation, and research.' },
+  { id: 'expert', title: 'Expert', blurb: 'Kernels, hypervisors, hardware RE, symbolic execution, fuzzing, and original tooling.' },
 ]
 
 export function lessonBySlug(slug: string) {
@@ -35,4 +40,4 @@ export function lessonsByLevel(level: Level) {
   return lessons.filter((lesson) => lesson.level === level)
 }
 
-export { labs }
+export { labs, capstones, practicePlan }

@@ -1,7 +1,7 @@
 import Fuse from 'fuse.js'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { lessons } from '../content'
+import { capstones, lessons, practicePlan } from '../content'
 import { cheatSheets } from '../content/cheatsheets'
 import { glossary } from '../content/glossary'
 import { labs } from '../content/labs'
@@ -29,6 +29,18 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         href: `/glossary?q=${encodeURIComponent(entry.term)}`,
         kind: 'Glossary',
         blurb: entry.definition,
+      })),
+      ...capstones.map((cap) => ({
+        title: cap.title,
+        href: `/capstones#${cap.id}`,
+        kind: 'Capstone',
+        blurb: cap.brief,
+      })),
+      ...practicePlan.map((w) => ({
+        title: `Week ${w.week}: ${w.title}`,
+        href: '/plan',
+        kind: '52-Week Plan',
+        blurb: w.focus,
       })),
       ...cheatSheets.map((sheet) => ({
         title: sheet.title,

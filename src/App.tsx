@@ -8,6 +8,8 @@ const RoadmapPage = lazy(() => import('./pages/Roadmap').then((m) => ({ default:
 const LessonPage = lazy(() => import('./pages/Lesson').then((m) => ({ default: m.LessonPage })))
 const LabsPage = lazy(() => import('./pages/Labs').then((m) => ({ default: m.LabsPage })))
 const LabDetailPage = lazy(() => import('./pages/LabDetail').then((m) => ({ default: m.LabDetailPage })))
+const CapstonesPage = lazy(() => import('./pages/Capstones').then((m) => ({ default: m.CapstonesPage })))
+const PracticePlanPage = lazy(() => import('./pages/PracticePlan').then((m) => ({ default: m.PracticePlanPage })))
 const GlossaryPage = lazy(() => import('./pages/Reference').then((m) => ({ default: m.GlossaryPage })))
 const CheatsheetsPage = lazy(() => import('./pages/Reference').then((m) => ({ default: m.CheatsheetsPage })))
 const ResourcesPage = lazy(() => import('./pages/Reference').then((m) => ({ default: m.ResourcesPage })))
@@ -29,6 +31,8 @@ export default function App() {
             <Route path="/learn/:slug" element={<LessonPage />} />
             <Route path="/labs" element={<LabsPage />} />
             <Route path="/labs/:id" element={<LabDetailPage />} />
+            <Route path="/capstones" element={<CapstonesPage />} />
+            <Route path="/plan" element={<PracticePlanPage />} />
             <Route path="/glossary" element={<GlossaryPage />} />
             <Route path="/cheatsheets" element={<CheatsheetsPage />} />
             <Route path="/resources" element={<ResourcesPage />} />

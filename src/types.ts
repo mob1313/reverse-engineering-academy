@@ -69,5 +69,7 @@ export type ProgressState = {
   flags: string[]
   xp: number
   badges: string[]
+  completedCapstones?: string[]
+  completedWeeks?: number[]
   lastVisited?: string
 }

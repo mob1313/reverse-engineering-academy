@@ -43,7 +43,11 @@ export const lessonSlugsByLevel: Record<Level, string[]> = {
     "file-formats",
     "protocol-re",
     "vuln-research",
-    "binary-exploitation"
+    "binary-exploitation",
+    "os-mitigations",
+    "swift-objc-re",
+    "webassembly-re",
+    "firmware-emulation"
   ],
   "expert": [
     "symbolic-execution",
@@ -52,7 +56,12 @@ export const lessonSlugsByLevel: Record<Level, string[]> = {
     "automation",
     "ai-assisted-re",
     "writing-tools",
-    "career-practice"
+    "career-practice",
+    "windows-kernel-re",
+    "linux-kernel-re",
+    "hypervisor-re",
+    "game-anticheat-re",
+    "hardware-attacks"
   ]
 }
 
@@ -78,5 +87,15 @@ export const allLabIds = [
   "patching",
   "obfuscation",
   "yara",
-  "smali"
+  "smali",
+  "wasm-reader",
+  "ioctl-dispatch",
+  "uart-boot"
+]
+
+export const allCapstoneIds = [
+  "capstone-beginner",
+  "capstone-intermediate",
+  "capstone-advanced",
+  "capstone-expert"
 ]

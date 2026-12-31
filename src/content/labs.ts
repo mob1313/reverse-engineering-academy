@@ -21,6 +21,9 @@ export const labs: LabMeta[] = [
   { id: 'obfuscation', title: 'Opaque Predicate Puzzle', level: 'advanced', minutes: 15, summary: 'Simplify a junk-filled condition and recover the real branch.', skills: ['obfuscation'], xp: 110 },
   { id: 'yara', title: 'Write a YARA Rule', level: 'advanced', minutes: 15, summary: 'Draft a YARA 4.6 rule that matches a teaching sample without flagging clean files.', skills: ['YARA', 'triage'], xp: 100 },
   { id: 'smali', title: 'Read Smali', level: 'advanced', minutes: 15, summary: 'Follow a tiny Android method in smali and recover the Java-level check.', skills: ['Android'], xp: 100 },
+  { id: 'wasm-reader', title: 'WebAssembly Bytecode Reader', level: 'advanced', minutes: 15, summary: 'Inspect .wasm binary sections, trace stack-machine bytecode, and solve an exported check(i32).', skills: ['Wasm', 'bytecode'], xp: 110 },
+  { id: 'ioctl-dispatch', title: 'Windows Driver IOCTL & IRP Dispatch', level: 'expert', minutes: 18, summary: 'Decode 32-bit CTL_CODE bitfields and diagnose a METHOD_NEITHER IRP_MJ_DEVICE_CONTROL vulnerability.', skills: ['Windows Kernel', 'IOCTL'], xp: 130 },
+  { id: 'uart-boot', title: 'UART Baud-Rate & Boot Log', level: 'expert', minutes: 15, summary: 'Tune serial framing to lock onto an embedded U-Boot console and extract the SquashFS rootfs offset.', skills: ['Hardware', 'UART'], xp: 120 },
 ]
 
 export function labById(id: string) {

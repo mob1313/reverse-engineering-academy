@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { allLabIds, allLessonSlugs, lessonSlugsByLevel } from '../content/progressMeta'
+import { allCapstoneIds, allLabIds, allLessonSlugs, lessonSlugsByLevel } from '../content/progressMeta'
 import type { Badge, Level, ProgressState } from '../types'
 
 const STORAGE_KEY = 'reforge-progress-v1'
@@ -23,6 +23,9 @@ export const BADGES: Badge[] = [
   { id: 'advanced-track', title: 'Operator', description: 'Finish every advanced lesson.' },
   { id: 'expert-track', title: 'Researcher', description: 'Finish every expert lesson.' },
   { id: 'lab-rat', title: 'Lab Rat', description: 'Complete eight labs.' },
+  { id: 'capstone-builder', title: 'Capstone Builder', description: 'Complete your first level capstone project.' },
+  { id: 'capstone-master', title: 'Capstone Master', description: 'Complete all four level capstone projects.' },
+  { id: 'plan-quarter', title: 'Quarter Streak', description: 'Check off 13 weeks in the 52-week practice plan.' },
   { id: 'completionist', title: 'Full Stack Analyst', description: 'Finish every lesson and lab.' },
 ]
 
@@ -33,6 +36,8 @@ const empty: ProgressState = {
   flags: [],
   xp: 0,
   badges: [],
+  completedCapstones: [],
+  completedWeeks: [],
 }
 
 function load(): ProgressState {
@@ -40,7 +45,12 @@ function load(): ProgressState {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return empty
     const parsed = JSON.parse(raw) as ProgressState
-    return { ...empty, ...parsed }
+    return {
+      ...empty,
+      ...parsed,
+      completedCapstones: parsed.completedCapstones ?? [],
+      completedWeeks: parsed.completedWeeks ?? [],
+    }
   } catch {
     return empty
   }
@@ -55,11 +65,15 @@ type ProgressContextValue = {
   completeLesson: (slug: string, xp?: number) => void
   recordQuiz: (slug: string, score: number, total: number) => void
   completeLab: (id: string, xp?: number) => void
+  completeCapstone: (id: string, xp?: number) => void
+  toggleWeek: (week: number) => void
   submitFlag: (flag: string, labId: string, xp?: number) => boolean
   visit: (path: string) => void
   reset: () => void
   hasLesson: (slug: string) => boolean
   hasLab: (id: string) => boolean
+  hasCapstone: (id: string) => boolean
+  hasWeek: (week: number) => boolean
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null)
@@ -160,6 +174,46 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const completeCapstone = useCallback((id: string, xp = 250) => {
+    setState((prev) => {
+      const existing = prev.completedCapstones ?? []
+      if (existing.includes(id)) return prev
+      const completedCapstones = [...existing, id]
+      const extras = ['capstone-builder']
+      if (allCapstoneIds.every((cid) => completedCapstones.includes(cid))) {
+        extras.push('capstone-master')
+      }
+      const next = withBadges(
+        {
+          ...prev,
+          completedCapstones,
+          xp: prev.xp + xp,
+        },
+        extras,
+      )
+      save(next)
+      return next
+    })
+  }, [])
+
+  const toggleWeek = useCallback((week: number) => {
+    setState((prev) => {
+      const existing = prev.completedWeeks ?? []
+      const removing = existing.includes(week)
+      const completedWeeks = removing ? existing.filter((w) => w !== week) : [...existing, week]
+      const extras = completedWeeks.length >= 13 ? ['plan-quarter'] : []
+      const next = withBadges(
+        {
+          ...prev,
+          completedWeeks,
+        },
+        extras,
+      )
+      save(next)
+      return next
+    })
+  }, [])
+
   const submitFlag = useCallback((flag: string, labId: string, xp = 120) => {
     const normalized = flag.trim()
     let accepted = false
@@ -204,13 +258,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       completeLesson,
       recordQuiz,
       completeLab,
+      completeCapstone,
+      toggleWeek,
       submitFlag,
       visit,
       reset,
       hasLesson: (slug) => state.completedLessons.includes(slug),
       hasLab: (id) => state.completedLabs.includes(id),
+      hasCapstone: (id) => (state.completedCapstones ?? []).includes(id),
+      hasWeek: (week) => (state.completedWeeks ?? []).includes(week),
     }),
-    [state, completeLesson, recordQuiz, completeLab, submitFlag, visit, reset],
+    [state, completeLesson, recordQuiz, completeLab, completeCapstone, toggleWeek, submitFlag, visit, reset],
   )
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>

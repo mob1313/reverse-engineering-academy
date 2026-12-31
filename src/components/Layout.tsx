@@ -1,6 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
+  Award,
   BookOpen,
+  Calendar,
   Compass,
   FlaskConical,
   GraduationCap,
@@ -13,9 +15,10 @@ import {
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { labs } from '../content/labs'
+import { allLessonSlugs } from '../content/progressMeta'
 import { levelFromXp, useProgress } from '../lib/progress'
 
-const LESSON_COUNT = 45
+const LESSON_COUNT = allLessonSlugs.length
 
 const SearchDialog = lazy(() => import('./SearchDialog').then((m) => ({ default: m.SearchDialog })))
 
@@ -23,6 +26,8 @@ const nav = [
   { to: '/', label: 'Home', icon: Compass, end: true },
   { to: '/roadmap', label: 'Roadmap', icon: GraduationCap },
   { to: '/labs', label: 'Labs', icon: FlaskConical },
+  { to: '/capstones', label: 'Capstones', icon: Award },
+  { to: '/plan', label: '52-Week Plan', icon: Calendar },
   { to: '/cheatsheets', label: 'Cheats', icon: BookOpen },
   { to: '/resources', label: 'Resources', icon: Shield },
   { to: '/glossary', label: 'Glossary', icon: Shield },
@@ -144,7 +149,7 @@ export function Layout() {
       </AnimatePresence>
       <footer className="border-t border-white/5 px-4 py-8 text-sm text-[#9aa8bb]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p>REFORGE Academy · educational reverse engineering · {LESSON_COUNT} lessons · {labs.length} labs</p>
+          <p>REFORGE Academy · educational reverse engineering · {LESSON_COUNT} lessons · {labs.length} labs · 4 capstones · 52-week plan</p>
           <p>Practice only on software you own or are authorized to analyze.</p>
         </div>
       </footer>

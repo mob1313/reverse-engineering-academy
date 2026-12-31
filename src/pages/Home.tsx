@@ -31,12 +31,15 @@ export function HomePage() {
               {state.completedLessons.length ? 'Continue learning' : 'Start the path'} <ArrowRight size={16} />
             </Link>
             <Link to="/labs" className="rounded-full border border-white/10 px-5 py-2.5 text-sm">Open labs</Link>
+            <Link to="/plan" className="rounded-full border border-white/10 px-5 py-2.5 text-sm">52-week plan</Link>
+            <Link to="/capstones" className="rounded-full border border-white/10 px-5 py-2.5 text-sm">Capstones</Link>
           </div>
-          <div className="mt-8 grid grid-cols-3 gap-3 text-sm">
+          <div className="mt-8 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
             {[
               [String(lessons.length), 'lessons'],
               [String(labs.length), 'labs'],
-              ['4', 'levels'],
+              ['4', 'capstones'],
+              ['52', 'week plan'],
             ].map(([n, label]) => (
               <div key={label} className="glass rounded-2xl p-4">
                 <div className="text-2xl font-semibold">{n}</div>

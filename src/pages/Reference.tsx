@@ -4,7 +4,7 @@ import { cheatSheets } from '../content/cheatsheets'
 import { glossary } from '../content/glossary'
 import { resources } from '../content/resources'
 import { BADGES, useProgress } from '../lib/progress'
-import { lessons } from '../content'
+import { capstones, lessons, practicePlan } from '../content'
 import { labs } from '../content/labs'
 
 export function GlossaryPage() {
@@ -99,11 +99,13 @@ export function ProgressPage() {
     <div>
       <h1 className="text-4xl font-semibold">Your progress</h1>
       <p className="mt-3 text-[#9aa8bb]">Stored locally in this browser. No account required.</p>
-      <div className="mt-6 grid gap-4 md:grid-cols-4">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
         {[
           [state.xp, 'XP'],
           [`${state.completedLessons.length}/${lessons.length}`, 'Lessons'],
           [`${state.completedLabs.length}/${labs.length}`, 'Labs'],
+          [`${(state.completedCapstones ?? []).length}/${capstones.length}`, 'Capstones'],
+          [`${(state.completedWeeks ?? []).length}/${practicePlan.length}`, 'Plan weeks'],
           [state.badges.length, 'Badges'],
         ].map(([n, label]) => (
           <div key={String(label)} className="glass rounded-2xl p-4">
